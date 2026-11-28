@@ -85,29 +85,35 @@ def heartbeat():
 
 sfx = np.zeros(N)
 LS = lambda li: [x for x in WORDS if x['line'] == li][0]['s']
-whips = [AT(0,'pernah'), LS(1) if False else AT(1,'tahun'), AT(1,'south'), AT(2,'padahal'), LS(4), LS(5), AT(5,'dan'), LS(7), AT(8,'kalau'), LS(10), LS(11)]
+whips = [AT(0,'katanya'), LS(1), LS(2), AT(3,'orang'), LS(4), LS(6), AT(7,'kebanyakan'), LS(8), LS(9), LS(10), LS(11), AT(12,'tapi'), LS(13)]
 for w in whips: place(sfx, whoosh(.36), w - .22, .35)
 def stamp(at): place(sfx, thud(70, .4, .9), at); place(sfx, clang(260, .4) * .25, at)
-coins = lambda t0, n, g=.25: [place(sfx, chime(2093 + (i % 3) * 300, .3), t0 + i * .17, g) for i in range(n)]
-place(sfx, tweet(), 0, .25); place(sfx, whoosh(.5, False), .1, .3); place(sfx, thud(110, .25, .9), .55); place(sfx, boing(300, .4), .6, .4); place(sfx, sparkle_sfx(), .7, .3)
-place(sfx, whoosh(1.0, False), AT(0,'pernah') + .2, .4); place(sfx, thud(50, .6), AT(0,'rugi'), .6)
-for i in range(3): place(sfx, pop(600 + i * 120), AT(1,'tahun') + .2 + i * .35, .35)
-place(sfx, sparkle_sfx(), AT(1,'south'), .35); place(sfx, thud(70, .3, .6), AT(1,'south'))
-place(sfx, waves(5.5), LS(2), .2); coins(AT(2,'kaya'), 6, .2)
-place(sfx, waves(2.5) * .5, AT(2,'padahal'), .25)
-place(sfx, scribble(.8), LS(3), .35); place(sfx, pop(800), AT(3,'seribu'), .45); place(sfx, sparkle_sfx(), AT(3,'seribu') + .05, .3)
-stamp(AT(4,'jual')); coins(AT(4,'jual') + .1, 8)
-coins(LS(5), 10, .18); place(sfx, heartbeat(), AT(5,'makin'), .5)
-place(sfx, whoosh(.45), LS(6), .35); stamp(AT(6,'beli')); coins(AT(6,'beli'), 4, .3)
-place(sfx, riser(1.2), LS(7), .35); place(sfx, thud(40, 1.0, 1.2), AT(7,'runtuh'), .8); place(sfx, clang(160, .8) * .4, AT(7,'runtuh'))
-coins(LS(8), 12, .2); place(sfx, thud(55, .5), AT(8,'dua'), .5)
-for i in range(12): place(sfx, pop(500 + i * 40), AT(8,'kalau') + i * .1, .25)
-place(sfx, sparkle_sfx(), AT(8,'puluhan'), .35)
-for i in range(6): place(sfx, chime(1568 + i * 200, .8) * .5, LS(9) + i * .6, .15)
-place(sfx, whoosh(.5), AT(10,'puluhan'), .3)
-for i in range(8): place(sfx, tick(), AT(10,'puluhan') + i * .14, .35)
-place(sfx, pop(400), AT(10,'puluhan') + 1.0, .45)
-place(sfx, whoosh(.5, False), AT(11,'ketinggalan') - .5, .3); place(sfx, thud(110, .25, .9), AT(11,'ketinggalan')); place(sfx, boing(260, .5), AT(11,'ketinggalan') + .05, .45); place(sfx, tweet(), AT(11,'ketinggalan') + .3, .3)
+def static(at, dur, g=.12): n = int(dur * SR); place(sfx, bp(rng.standard_normal(n), 1500, 5000) * np.minimum(1, T(n) / .1), at, g)
+def ring(at, dur=1.2, g=.3):
+    n = int(dur * SR); t = T(n); x = (np.sin(2 * np.pi * 1300 * t) + np.sin(2 * np.pi * 1650 * t)) * (np.sin(2 * np.pi * 22 * t) > 0) * (t % .6 < .45); place(sfx, x * .4, at, g)
+static(0, AT(0,'katanya'), .12); place(sfx, heartbeat(), .2, .4)
+for i in range(10): place(sfx, thud(140 + (i % 3) * 20, .08, .25), AT(0,'katanya') + i * .12)
+static(LS(1), .6, .1); place(sfx, riser(1.0), AT(1,'alien') - .8, .35); place(sfx, pop(300), AT(1,'alien'), .4)
+place(sfx, pop(700), AT(2,'reporter'), .3); place(sfx, pop(600), AT(2,'saksi'), .3); place(sfx, thud(40, 1.0, 1.3), AT(2,'ledakan'), .9); place(sfx, hp(rng.standard_normal(int(.6 * SR)), 400) * np.exp(-T(int(.6 * SR)) * 6) * .5, AT(2,'ledakan'))
+place(sfx, whoosh(.6), LS(3), .4); stamp(LS(3) + .45)
+for i in range(6): place(sfx, boing(200 + i * 30, .3) * .5, AT(3,'orang') + .2 + i * .35, .2)
+place(sfx, pop(250), AT(3,'masker'), .4)
+for i in range(6): place(sfx, pop(900 + i * 60), LS(4) + .3 + i * .5, .25)
+place(sfx, whoosh(.25, False), LS(5) - .05, .5); place(sfx, pop(300), LS(5) + .05, .5)
+for i in range(3): place(sfx, tick(), LS(6) + .3 + i * .5, .35)
+place(sfx, scribble(.6), LS(7) + .3, .35); place(sfx, pop(800), LS(7) + 1.2, .4)
+for i in range(6): place(sfx, pop(500 + (i % 2) * 200) * .5, AT(7,'kebanyakan') + .2 + i * .3, .3)
+place(sfx, pop(400), LS(8) + .3, .4)
+for i in range(3): place(sfx, whoosh(.5), AT(9,'pemasang') + i * .35, .25); place(sfx, chime(2093, .4), AT(9,'pemasang') + .7 + i * .35, .25)
+place(sfx, clang(500, .6) * .5, AT(10,'berbahaya'), .4)
+for i in range(3): place(sfx, whoosh(.5), AT(10,'balik') + i * .3, .25); place(sfx, chime(2637, .4), AT(10,'balik') + .6 + i * .3, .25)
+place(sfx, sparkle_sfx(), LS(11) + .3, .4)
+ring(LS(12), AT(12,'tapi') - LS(12), .3)
+place(sfx, pop(500), AT(12,'tapi') + .4, .35)
+for i in range(10): place(sfx, tick(), LS(13) + .8 + i * .09, .35)
+stamp(LS(13) + 1.3)
+for i in range(12): place(sfx, scribble(.12), LS(14) + i * .25, .25)
+stamp(AT(14,'tapi')); place(sfx, thud(45, .8, 1.0), AT(14,'tapi'), .6)
 
 # ---------------- music (procedural sea-shanty jig, D minor, 6/8) ----------------
 BPM = 132  # dotted-quarter = beat; eighth = 60/BPM/... use eighth duration
@@ -190,16 +196,16 @@ def sneak(t0, t1, g=1.0):
     while t < t1 - .05:
         place(music, reed(steps[i % 8] + 12, .2, .8), t, g); place(music, pizz(steps[i % 8], .35, .6), t, g)
         t += BEAT * (1 if i % 2 == 0 else 1); i += 1
-# serious underscore: low string pads + sparse pizz; a short lift for the climb, darker after the crash
+# serious underscore: low string pads + sparse pizz; tense after the turn, a darker close
 def pads(t0, t1, ch, g=.35):
     t = t0
     while t < t1 - .1: place(music, strings(ch, min(4.2, t1 - t), g), t); t += 4.0
-pads(0, AT(7,'beberapa'), (50, 57, 62), .3)
-for k in range(int((AT(7,'beberapa') - .6) / (BEAT * 2))): place(music, pizz([38, 45, 43, 45][k % 4], .5, .5), .6 + k * BEAT * 2)
-for k, m in enumerate([62, 65, 69, 72, 74, 77]): place(music, glock(m, .9, .2), LS(3) + .3 + k * .6)
-pads(AT(7,'beberapa'), LS(11), (49, 56, 62), .35)
-for k in range(int((LS(11) - AT(7,'runtuh')) / (BEAT * 3))): place(music, pizz([37, 38][k % 2], .7, .45), AT(7,'runtuh') + k * BEAT * 3)
-pads(LS(11), DUR, (50, 57, 62, 65), .38)
+pads(0, LS(5), (50, 57, 62), .3)
+for k in range(int((LS(5) - .6) / (BEAT * 2))): place(music, pizz([38, 45, 43, 45][k % 4], .5, .5), .6 + k * BEAT * 2)
+pads(LS(5), LS(9), (49, 56, 62), .32)
+for k in range(int((LS(9) - LS(5)) / (BEAT * 3))): place(music, pizz([37, 38][k % 2], .7, .45), LS(5) + k * BEAT * 3)
+pads(LS(9), DUR, (50, 57, 62, 65), .35)
+sneak(LS(9), LS(12), .5)
 music = lp(music, 6000)
 
 # ---------------- VO + mix ----------------
