@@ -5,3 +5,5 @@ stories/demam-tulip/seg/
 stories/demam-tulip/stills/
 stories/demam-tulip/*.mp4
 stories/demam-tulip/audio/*.wav
+__pycache__/
+.claude/kit/vendor/
