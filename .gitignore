@@ -1,2 +1,7 @@
 node_modules/
 .DS_Store
+.claude/kit/.venv/
+stories/demam-tulip/seg/
+stories/demam-tulip/stills/
+stories/demam-tulip/*.mp4
+stories/demam-tulip/audio/*.wav
