@@ -1,0 +1,5 @@
+stills/
+seg/
+*.mp4
+vendor/three.module.js
+audio/*.wav
