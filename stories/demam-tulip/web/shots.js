@@ -131,8 +131,8 @@ SHOTS.push({ start: T3d, end: T4, tr: 'whip', draw(ctx, lt, t) {
   applyCam(ctx, cam, 1); ctx.fillStyle = '#c9b48a'; ctx.fillRect(-600, 1300, 2300, 1200);
   const ts = AT(3, 'gadai') - T3d; const s = kf(lt, [[ts, 3], [ts + .15, 1, easeIn]]);
   drawHouse(ctx, 540, 1300, 640, 700, '#2f63c9', { sign: lt > ts ? '' : '' });
+  if (lt > ts && lt < ts + .3) { const k = (lt - ts) / .3; ctx.save(); ctx.globalAlpha = 1 - k; burst(ctx, 540, 950, 380 * (1 + k * .3), 14, '#ffd23a'); ctx.restore(); }
   if (lt > ts) { ctx.save(); ctx.translate(540, 950); ctx.scale(s, s); ctx.rotate(-.18); rrect(ctx, -260, -70, 520, 140, 16); ctx.fillStyle = 'rgba(255,246,220,.92)'; ctx.fill(); ctx.lineWidth = 14; ctx.strokeStyle = '#c0281f'; ctx.stroke(); text(ctx, 'GADAI', 0, 4, 100, '#c0281f', null, 0, 'Poppins', 700); ctx.restore(); }
-  if (lt > ts && lt < ts + .3) { const k = (lt - ts) / .3; burst(ctx, 540, 950, 380 * (1 + k * .3), 14, `rgba(255,210,58,${.6 * (1 - k)})`); }
   drawStick(ctx, C(OWNER, { x: 860, y: 1900, s: 760, flip: -1, face: { eyes: 'normal', mouth: 'grin', look: [.5, -.6] }, arms: { L: [.3, -.1], R: [2.6, .1] }, prop: tulipIn('#f37a2a', Math.sin(t * 4) * .06) }));
 } });
 // 10 — the neighbour: "masa aku nggak?"
