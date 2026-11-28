@@ -104,7 +104,23 @@ place(sfx, scribble(.4), LS(3) + .1, .3)
 tk = AT(4,'kereta') - .6; train_in(tk); ding(AT(4,'pintu'), .25); train_out(LS(5) - 1.4)
 for i in range(6): place(sfx, tick() * .6, LS(5) + .2 + i * .6, .3)
 steps(LS(6), 5, .18, .2); noise_bed(LS(6), LS(8) - LS(6), 200, 1200, .04)
-place(sfx, pop(300), LS(8) + .4, .3); place(sfx, pop(260), AT(8,'mukul'), .35)
+def whimper(at, g=.25):
+    n = int(.45 * SR); t = T(n); f = 900 - 500 * t / .45; place(sfx, np.sin(2 * np.pi * np.cumsum(f) / SR) * np.sin(np.pi * t / .45) * (1 + .3 * np.sin(2 * np.pi * 30 * t)), at, g)
+t0, t1 = LS(8), AT(8,'ada')
+for k in range(int((t1 - t0) * 9 / (2 * np.pi)) + 1): place(sfx, whoosh(.22), t0 + k * 2 * np.pi / 9, .25)   # broom swings
+whimper(t0 + 1.3)
+t0, t1 = AT(8,'ada'), AT(8,'ada',1)
+for k in range(4):
+    th = t0 + k * .8 - .33 * 0
+    for i in range(3):
+        hit_t = t0 + (k - i * .33 + 1 / 1.4) / 1.25
+        if t0 <= hit_t < t1: place(sfx, thud(260, .08, .6), hit_t, .35)
+whimper(t0 + .9, .2)
+t0, t1 = AT(8,'ada',1), LS(9)
+for k in range(4):
+    hit_t = t0 + (k + .7) / 1.6
+    if hit_t < t1: place(sfx, thud(120, .15, 1.0), hit_t, .5); place(sfx, whoosh(.15), hit_t - .12, .3)
+whimper(t0 + .55, .3)
 noise_bed(AT(9,'hujan'), AT(9,'salju') - AT(9,'hujan') + .3, 1500, 7000, .22, .2)
 noise_bed(AT(9,'salju'), LS(10) - AT(9,'salju'), 300, 1500, .12, .3)
 place(sfx, whoosh(.5, False), LS(10), .3); place(sfx, thud(90, .25, .6), LS(10) + .45)
