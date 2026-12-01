@@ -1,6 +1,6 @@
 # Sedang Mengetik...
 
-*Cerpen · Tema: Teknologi dan Perubahan Zaman*
+*Tema: Teknologi dan Perubahan Zaman*
 
 Tari mulai aneh sejak November.
 
