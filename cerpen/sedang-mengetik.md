@@ -1,4 +1,4 @@
-# Sedang Mengetik...
+# Sedang Mengetik
 
 *Tema: Teknologi dan Perubahan Zaman*
 
